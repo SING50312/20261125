@@ -1,0 +1,70 @@
+<!DOCTYPE html> <!-- 繁體中文註解：使用 HTML5 文件格式。 -->
+<html lang="zh-Hant"> <!-- 繁體中文註解：指定頁面使用繁體中文。 -->
+<head> <!-- 繁體中文註解：開始設定頁面資訊。 -->
+<meta charset="utf-8"> <!-- 繁體中文註解：設定 UTF-8 編碼以正確顯示中文。 -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- 繁體中文註解：讓畫面適合不同尺寸裝置。 -->
+<title>浮島公園｜低多邊形場景</title> <!-- 繁體中文註解：設定瀏覽器頁籤標題。 -->
+<link rel="stylesheet" href="style.css"> <!-- 繁體中文註解：載入場景與介面的樣式。 -->
+<script src="libraries/p5.min.js"></script> <!-- 繁體中文註解：載入 p5.js 以繪製介面並處理操作。 -->
+<!-- 繁體中文註解：使用 importmap 固定載入 three.js 0.160.0 模組版本。 -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script> <!-- 繁體中文註解：將 three.js 0.160 模組名稱對應至官方 CDN。 -->
+</head> <!-- 繁體中文註解：結束頁面資訊設定。 -->
+<body> <!-- 繁體中文註解：開始頁面內容。 -->
+<main id="scene" aria-label="浮島公園 3D 場景"></main> <!-- 繁體中文註解：放置 three.js 的 3D 畫面。 -->
+<div id="ui-layer" aria-label="場景操作介面"></div> <!-- 繁體中文註解：放置 p5.js 繪製的互動介面。 -->
+<aside id="environment-controls" aria-label="環境設定">
+  <label>季節
+    <select id="season-select" aria-label="選擇季節">
+      <option value="spring">春季</option>
+      <option value="summer">夏季</option>
+      <option value="autumn">秋季</option>
+      <option value="winter">冬季</option>
+    </select>
+  </label>
+  <div class="time-controls" role="group" aria-label="選擇時段">
+    <button type="button" data-time="day" aria-pressed="true">白天</button>
+    <button type="button" data-time="night" aria-pressed="false">夜晚</button>
+  </div>
+</aside>
+<div id="player-badge" aria-live="polite">旅人 <strong id="player-name-label">旅人</strong></div>
+<section id="character-setup" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+  <form id="character-form">
+    <p class="eyebrow">YOUR LITTLE ADVENTURE</p>
+    <h1 id="setup-title">打造你的旅人</h1>
+    <p class="setup-intro">先挑選喜歡的造型，再一起出發探索放射城市。</p>
+    <label class="field">角色名稱
+      <input id="character-name" name="name" type="text" maxlength="16" placeholder="輸入角色名稱" value="旅人">
+    </label>
+    <div class="field-row">
+      <label class="field">髮型
+        <select id="hair-style" name="hairStyle">
+          <option value="short">俐落短髮</option>
+          <option value="long">柔順長髮</option>
+          <option value="ponytail">活力馬尾</option>
+        </select>
+      </label>
+      <label class="field">配件
+        <select id="accessory" name="accessory">
+          <option value="none">不使用</option>
+          <option value="headband">髮帶</option>
+          <option value="glasses">圓框眼鏡</option>
+          <option value="backpack">旅行背包</option>
+          <option value="helmet">安全帽</option>
+        </select>
+      </label>
+    </div>
+    <div class="field-row color-fields">
+      <label class="field">髮色
+        <input id="hair-color" name="hairColor" type="color" value="#49352f">
+      </label>
+      <label class="field">上衣顏色
+        <input id="shirt-color" name="shirtColor" type="color" value="#5d9de2">
+      </label>
+    </div>
+    <button class="start-button" type="submit">進入浮島公園 <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+<script src="sketch.js?v=3"></script> <!-- 繁體中文註解：載入 p5.js 實例模式介面與遊戲主迴圈。 -->
+<script type="module" src="main.js?v=3"></script> <!-- 繁體中文註解：載入 three.js 場景、角色與集章程式。 -->
+</body> <!-- 繁體中文註解：結束頁面內容。 -->
+</html> <!-- 繁體中文註解：結束 HTML 文件。 -->
